@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>파노라마 골소실 분석 · 사과나무 연구용</title>
+<style>
+  :root{
+    --ink:#1d2433; --muted:#5b6475; --line:#e3e6ec; --bg:#f6f7f9; --card:#fff;
+    --brand:#c8102e; --brand-dark:#9e0c24; --ok:#2f9e44; --mid:#e8890c; --bad:#e03131;
+    --cej:#f2c200; --crest:#e03131; --apex:#1c7ed6; --ridge:#22b8cf;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  header{background:var(--card);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:700;letter-spacing:-.01em}
+  .logo span{color:var(--brand)}
+  .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+
+  .hero{padding:48px 0 28px}
+  .hero h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 12px;letter-spacing:-.02em}
+  .hero p{color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:inline-flex;align-items:center;gap:10px;background:var(--brand);color:#fff;text-decoration:none;
+       font-weight:700;padding:14px 26px;border-radius:10px;font-size:17px;transition:background .15s}
+  .cta:hover{background:var(--brand-dark)}
+  .cta[aria-disabled="true"]{background:#9aa1ad;pointer-events:none}
+  .cta-note{font-size:13px;color:var(--muted);margin-top:10px}
+
+  .notice{background:#fff4f4;border:1px solid #f3c7cd;border-radius:12px;padding:16px 18px;margin:8px 0 32px}
+  .notice b{color:var(--brand-dark)}
+  .notice ul{margin:6px 0 0;padding-left:20px}
+
+  h2{font-size:20px;margin:36px 0 14px;letter-spacing:-.01em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .step-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;
+          font-size:13px;font-weight:700;margin-bottom:8px}
+  .card h3{margin:0 0 4px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .grid.three{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+  .how{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center}
+  @media (max-width:640px){.how{grid-template-columns:1fr}}
+  .legend{display:grid;gap:8px;font-size:14px}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+  .sw{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:8px;vertical-align:3px}
+  .formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eef1f5;border-radius:8px;padding:10px 12px;font-size:14px;margin-top:6px}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+  th{background:#f0f2f5;font-weight:600}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
+
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px}
+  .faq summary{cursor:pointer;font-weight:600}
+  .faq p{margin:8px 0 0;color:var(--muted);font-size:14px}
+  footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  code{background:#eef1f5;padding:1px 6px;border-radius:5px;font-size:.92em}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo"><span>●</span> 파노라마 RBL 분석</div>
+    <div class="tag">원내 연구용 · 진단용 아님</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>파노라마 한 장으로<br>치아별 치조골 소실(RBL%)을 계산합니다</h1>
+    <p>파노라마 방사선 사진을 올리면 치아·치관·치조골정을 자동으로 찾아 치아별 골소실 비율과 치주염 Stage를 보여 줍니다.
+       분석은 연구소 PC에서 이루어집니다.</p>
+    <a id="cta" class="cta" href="#" target="_blank" rel="noopener">분석 화면 열기 →</a>
+    <div class="cta-note" id="cta-note">새 탭에서 열립니다. 처음에 ngrok 안내 화면이 나오면 <b>Visit Site</b>를 누르세요.</div>
+  </section>
+
+  <div class="notice">
+    <b>올리기 전에 꼭 확인하세요</b>
+    <ul>
+      <li><b>JPG·PNG만</b> 올려 주세요. DICOM은 환자정보가 들어 있어 받지 않습니다.</li>
+      <li>파일 이름을 <code>P001.jpg</code>처럼 바꿔 주세요. 차트번호·이름·촬영일시가 들어간 이름은 쓰지 마세요.</li>
+      <li>IRB 승인 범위 안의 영상만 분석해 주세요.</li>
+      <li>결과는 <b>연구용 참고값</b>입니다. 진료 판단에 쓰지 마세요 (식약처 허가 의료기기 아님).</li>
+    </ul>
+  </div>
+
+  <h2>사용 순서</h2>
+  <div class="grid three">
+    <div class="card"><div class="step-n">1</div><h3>분석 화면 열기</h3><p>위 버튼을 누르고, ngrok 안내 화면이 나오면 <b>Visit Site</b>를 누릅니다.</p></div>
+    <div class="card"><div class="step-n">2</div><h3>파노라마 올리기</h3><p>JPG·PNG 파일과 (선택) 나이를 넣고 <b>분석</b>을 누릅니다.</p></div>
+    <div class="card"><div class="step-n">3</div><h3>결과 확인</h3><p>그림·치아별 표·Stage/Grade를 보고 CSV로 내려받습니다.</p></div>
+  </div>
+
+  <h2>어떻게 계산하나요</h2>
+  <div class="how">
+    <svg viewBox="0 0 200 300" width="200" role="img" aria-label="치아 모식도: CEJ, 골정, 치근단">
+      <rect x="0" y="0" width="200" height="300" rx="12" fill="#fff" stroke="#e3e6ec"/>
+      <rect x="10" y="0" width="180" height="118" fill="#eaf8fb"/>
+      <line x1="10" y1="118" x2="190" y2="118" stroke="var(--ridge)" stroke-width="3"/>
+      <path d="M70 30 Q100 18 130 30 L136 88 Q100 96 64 88 Z" fill="#f4f4f4" stroke="#999" stroke-width="2"/>
+      <path d="M64 88 Q100 96 136 88 L124 250 Q112 280 100 282 Q88 280 76 250 Z" fill="#e9e9e9" stroke="#999" stroke-width="2"/>
+      <line x1="76" y1="90" x2="78" y2="118" stroke="var(--crest)" stroke-width="3"/>
+      <circle cx="76" cy="90" r="6" fill="var(--cej)"/>
+      <circle cx="78" cy="118" r="6" fill="var(--crest)"/>
+      <circle cx="100" cy="280" r="6" fill="var(--apex)"/>
+      <text x="150" y="60" font-size="11" fill="#5b6475">치관</text>
+      <text x="150" y="190" font-size="11" fill="#5b6475">치근</text>
+      <text x="14" y="16" font-size="10" fill="#0b7285">뼈 없는 영역</text>
+      <text x="14" y="140" font-size="10" fill="#5b6475">치조골</text>
+    </svg>
+    <div class="legend">
+      <div><span class="dot" style="background:var(--cej)"></span><b>CEJ</b> — 치관이 끝나는 곳 (치관 분할)</div>
+      <div><span class="dot" style="background:var(--crest)"></span><b>골정</b> — 치근이 뼈에 덮이기 시작하는 곳</div>
+      <div><span class="dot" style="background:var(--apex)"></span><b>치근단</b> — 치아 끝 (치아 분할)</div>
+      <div><span class="sw" style="background:var(--ridge)"></span>하늘색 선 — 상·하악 골정 사이 영역 경계</div>
+      <div class="formula">RBL% = (CEJ→골정) ÷ (CEJ→치근단) × 100</div>
+      <div style="color:var(--muted);font-size:13px">치아마다 양쪽 인접면에서 재고 큰 값을 씁니다. 환자 Stage는 가장 높은 치아 기준입니다.</div>
+    </div>
+  </div>
+
+  <h2>결과 읽는 법</h2>
+  <table>
+    <thead><tr><th>치아 외곽선 색</th><th>RBL%</th><th>Stage (환자 최대값 기준)</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill" style="background:var(--ok)">초록</span></td><td>15% 미만</td><td>Stage I</td></tr>
+      <tr><td><span class="pill" style="background:var(--mid)">주황</span></td><td>15–33%</td><td>Stage II</td></tr>
+      <tr><td><span class="pill" style="background:var(--bad)">빨강</span></td><td>33% 초과</td><td>Stage III/IV</td></tr>
+      <tr><td><span class="pill" style="background:#9aa1ad">회색</span></td><td>측정 불가</td><td>매복치·잔근·치관 미검출 등</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--muted);font-size:13px;margin-top:8px">
+    나이를 넣으면 Grade(RBL%÷나이: &lt;0.25 A, 0.25–1.0 B, &gt;1.0 C)도 계산합니다. 흡연·HbA1c는 반영하지 않습니다.
+    치아 번호는 위치로 추정한 값입니다.
+  </p>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>화면이 안 열리거나 ngrok 오류가 나와요</summary>
+      <p>분석 PC가 꺼져 있거나 서버가 실행되지 않은 상태입니다. 담당자에게 알려 주세요.</p></details>
+    <details><summary>"You are about to visit..." 화면이 나와요</summary>
+      <p>무료 ngrok 터널의 안내 화면입니다. <b>Visit Site</b>를 누르면 분석 화면으로 넘어갑니다.</p></details>
+    <details><summary>분석이 오래 걸려요</summary>
+      <p>분석 PC 한 대가 한 번에 한 건씩 처리합니다. 앞 사람의 분석이 끝나면 자동으로 이어서 진행됩니다 (보통 1건에 5초 이내).</p></details>
+    <details><summary>올린 영상은 어디에 저장되나요?</summary>
+      <p>분석 직후 삭제됩니다. 결과 CSV는 1시간 뒤 자동 삭제되고, 사용 기록에는 시간·아이디·치아 수·Stage만 남습니다.
+         전송 중에는 ngrok 서버를 거칩니다.</p></details>
+    <details><summary>얼마나 정확한가요?</summary>
+      <p>공개 데이터셋(브라질 단일 기관·단일 장비)으로 학습했고 원내 영상 검증은 진행 중입니다.
+         치근단 위치, 보철물이 있는 치아, 기울어진 치아에서 오차가 날 수 있습니다.</p></details>
+  </div>
+
+  <footer>
+    <div id="contact">문의: 사과나무의생명과학연구소</div>
+    <div>학습 데이터: InReDD-Dataset-PAN924-Ext-BoneLoss-769 (PhysioNet, doi:10.13026/s6wh-nq14). 데이터는 이 서비스에 포함되거나 공개되지 않습니다.</div>
+  </footer>
+</main>
+
+<script>
+  // ▼ 여기만 바꾸세요 ─────────────────────────────
+  const ANALYSIS_URL = "https://YOUR-DOMAIN.ngrok-free.app";   // ngrok dev 도메인
+  const CONTACT      = "문의: 사과나무의생명과학연구소";          // 담당자·연락처
+  // ────────────────────────────────────────────────
+  const a = document.getElementById("cta");
+  document.getElementById("contact").textContent = CONTACT;
+  if (ANALYSIS_URL.includes("YOUR-DOMAIN")) {
+    a.setAttribute("aria-disabled", "true");
+    document.getElementById("cta-note").textContent = "준비 중입니다 (index.html의 ANALYSIS_URL을 설정하세요).";
+  } else {
+    a.href = ANALYSIS_URL;
+  }
+</script>
+</body>
+</html>
