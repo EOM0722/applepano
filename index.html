@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>파노라마 골소실 분석 · 사과나무의료재단 연구용</title>
+<title>파노라마 골소실 분석 · 사과나무 연구용</title>
 <style>
   :root{
     --ink:#1d2433; --muted:#5b6475; --line:#e3e6ec; --bg:#f6f7f9; --card:#fff;
@@ -80,6 +80,21 @@
   .card .dot{margin-left:2px}
   details.more{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:18px}
   details.more summary{cursor:pointer;font-weight:600}
+
+  .panel[hidden]{display:none}
+  .demo-side input[type=range]{width:100%;accent-color:var(--brand);height:26px}
+  .tabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
+  .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .sub{display:block;font-size:14px;margin:10px 0 2px;color:var(--ink)}
+  .sub b{color:var(--brand)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}
+  .pair>div{background:#f6f7f9;border-radius:10px;padding:10px 12px}
+  .pair .k{font-size:13px;color:var(--muted)}
+  .pair .v{font-size:32px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pair .v small{font-size:16px}
+  .pair .k2{font-size:12px;color:var(--muted)}
+  .pair .badge{font-size:12px;padding:3px 10px}
 </style>
 </head>
 <body>
@@ -184,10 +199,109 @@
   <p class="hint" style="margin-top:8px">환자 Stage는 <b>가장 많이 빠진 치아 하나</b>로 정해져요. 빨간 치아가 1개뿐이면 그 치아의 점이 제자리에 찍혔는지 그림에서 꼭 확인하세요.</p>
 
   <h2>함께 나오는 숫자</h2>
-  <div class="grid three">
-    <div class="card"><h3>CAL 추정 (mm)</h3><p>잇몸뼈가 정상보다 <b>몇 mm</b> 내려갔는지. 1–2mm 초기, 3–4mm 중등도, 5mm 이상 중증.</p></div>
-    <div class="card"><h3>PD 추정 (ePD, mm)</h3><p>탐침으로 재는 <b>잇몸 주머니 깊이</b>를 추정한 값. 잇몸이 내려간(퇴축) 사람은 실제보다 깊게, 부은 사람은 얕게 나올 수 있어요.</p></div>
-    <div class="card"><h3>Grade (A·B·C)</h3><p>나이에 비해 뼈가 <b>얼마나 빨리</b> 빠졌는지. 나이를 넣었을 때만 나와요 (흡연·당뇨 미반영).</p></div>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-t="cal">CAL 추정</button>
+    <button class="tab" data-t="epd">잇몸 주머니 (ePD)</button>
+    <button class="tab" data-t="grade">Grade</button>
+  </div>
+
+  <!-- CAL -->
+  <div class="demo panel" id="p-cal">
+    <svg viewBox="0 0 240 330" width="240" role="img" aria-label="CAL 모식도">
+      <rect x="0" y="0" width="240" height="330" rx="14" fill="#fff" stroke="#e3e6ec"/>
+      <path d="M90 22 Q120 10 150 22 L156 110 Q120 118 84 110 Z" fill="#fafafa" stroke="#9aa1ad" stroke-width="2"/>
+        <path d="M84 110 Q120 118 156 110 L144 268 Q132 292 120 294 Q108 292 96 268 Z" fill="#eceef1" stroke="#9aa1ad" stroke-width="2"/>
+      <path id="cBone" d="" fill="#f1e3c8" opacity=".85"/>
+      <path d="M84 110 Q120 118 156 110 L144 268 Q132 292 120 294 Q108 292 96 268 Z" fill="none" stroke="#9aa1ad" stroke-width="2"/>
+      <line x1="40" y1="110" x2="200" y2="110" stroke="var(--cej)" stroke-width="3" stroke-dasharray="6 4"/>
+      <line id="cNorm" x1="20" y1="138" x2="220" y2="138" stroke="#2f9e44" stroke-width="2" stroke-dasharray="3 4"/>
+      <line id="cCrest" x1="10" y1="160" x2="230" y2="160" stroke="var(--crest)" stroke-width="3"/>
+      <!-- 괄호 -->
+      <line x1="196" y1="110" x2="196" y2="138" stroke="#2f9e44" stroke-width="3"/>
+      <line id="cBr" x1="214" y1="138" x2="214" y2="160" stroke="#e03131" stroke-width="5"/>
+      <text x="200" y="104" font-size="11" fill="#a07a00" text-anchor="end">CEJ (치아 목)</text>
+      <text x="190" y="128" font-size="10" fill="#2f9e44" text-anchor="end">정상 2mm</text>
+      <text id="cNormLbl" x="24" y="134" font-size="10" fill="#2f9e44">정상 뼈 높이</text>
+      <text id="cBrLbl" x="206" y="152" font-size="11" fill="#c92a2a" text-anchor="end" font-weight="700">CAL</text>
+      <text x="22" y="318" font-size="11" fill="#8a6d3b">잇몸뼈</text>
+    </svg>
+    <div class="demo-side">
+      <div class="demo-label">CAL은 "잇몸뼈가 <b>정상 높이보다 몇 mm</b> 더 내려갔나"예요</div>
+      <label class="sub" for="calD">치아 목(CEJ)에서 잇몸뼈까지 거리: <b id="calDv">4</b> mm</label>
+      <input id="calD" type="range" min="1" max="10" step="0.5" value="4">
+      <div class="big"><span id="calV">2</span><small>mm</small> <span id="calB" class="badge">Stage I · 초기</span></div>
+      <p id="calS" class="sentence"></p>
+      <div class="scale">
+        <div style="background:#9aa1ad;flex:1">정상<br><small>1mm 미만</small></div>
+        <div style="background:var(--ok);flex:2">초기<br><small>1–2mm</small></div>
+        <div style="background:var(--mid);flex:2">중등도<br><small>3–4mm</small></div>
+        <div style="background:var(--bad);flex:3">중증<br><small>5mm 이상</small></div>
+      </div>
+      <p class="hint">초록 점선이 건강한 사람의 뼈 높이(CEJ에서 2mm 아래), 빨간 선이 지금 뼈 높이예요. 그 사이(빨간 막대)가 CAL입니다.
+      RBL%는 같은 길이를 뿌리 길이에 대한 비율로, CAL은 mm로 나타낸 거예요.</p>
+    </div>
+  </div>
+
+  <!-- ePD -->
+  <div class="demo panel" id="p-epd" hidden>
+    <svg viewBox="0 0 240 330" width="240" role="img" aria-label="잇몸 주머니 모식도">
+      <rect x="0" y="0" width="240" height="330" rx="14" fill="#fff" stroke="#e3e6ec"/>
+      <path d="M90 22 Q120 10 150 22 L156 110 Q120 118 84 110 Z" fill="#fafafa" stroke="#9aa1ad" stroke-width="2"/>
+        <path d="M84 110 Q120 118 156 110 L144 268 Q132 292 120 294 Q108 292 96 268 Z" fill="#eceef1" stroke="#9aa1ad" stroke-width="2"/>
+      <path id="eBone" d="" fill="#f1e3c8" opacity=".9"/>
+      <path id="eGum" d="" fill="#f3a6b5" opacity=".85"/>
+      <path id="ePocket" d="" fill="#7a1f33" opacity=".75"/>
+      <path d="M84 110 Q120 118 156 110 L144 268 Q132 292 120 294 Q108 292 96 268 Z" fill="none" stroke="#9aa1ad" stroke-width="2"/>
+      <line x1="60" y1="110" x2="200" y2="110" stroke="var(--cej)" stroke-width="2" stroke-dasharray="6 4"/>
+      <g id="eProbe"></g>
+      <text x="200" y="104" font-size="11" fill="#a07a00" text-anchor="end">CEJ</text>
+      <text id="eGumLbl" x="226" y="80" font-size="10" fill="#c2255c" text-anchor="end">잇몸 끝</text>
+      <text id="eBoneLbl" x="226" y="200" font-size="10" fill="#8a6d3b" text-anchor="end">잇몸뼈</text>
+      <text id="ePdLbl" x="14" y="150" font-size="11" fill="#495057" font-weight="700">PD</text>
+    </svg>
+    <div class="demo-side">
+      <div class="demo-label">PD는 탐침이 <b>잇몸 끝에서 주머니 바닥까지</b> 들어간 깊이예요</div>
+      <label class="sub" for="eCal">뼈가 정상보다 내려간 정도 (CAL): <b id="eCalv">3</b> mm</label>
+      <input id="eCal" type="range" min="0" max="8" step="0.5" value="3">
+      <label class="sub" for="eGm">잇몸 끝 위치: <b id="eGmv">CEJ보다 1mm 위 (보통)</b></label>
+      <input id="eGm" type="range" min="-3" max="3" step="0.5" value="1">
+      <div class="pair">
+        <div><div class="k">AI 추정 (ePD)</div><div class="v"><span id="eAi">4</span><small>mm</small></div><div class="k2">잇몸이 CEJ보다 1mm 위라고 가정</div></div>
+        <div><div class="k">이 잇몸이라면 실제 PD</div><div class="v"><span id="eReal">4</span><small>mm</small> <span id="eB" class="badge">경계</span></div><div class="k2">탐침 깊이</div></div>
+      </div>
+      <p id="eS" class="sentence"></p>
+      <p class="hint">파노라마에는 뼈만 보이고 잇몸(분홍)은 보이지 않아요. 그래서 AI는 잇몸 위치를 평균값으로 가정합니다.
+      잇몸이 내려간(퇴축) 사람은 실제 PD가 AI보다 얕고, 잇몸이 부은 사람은 더 깊어요. 아래 슬라이더로 잇몸 위치를 바꿔 보세요.</p>
+    </div>
+  </div>
+
+  <!-- Grade -->
+  <div class="demo panel" id="p-grade" hidden>
+    <svg viewBox="0 0 260 240" width="260" role="img" aria-label="Grade 그래프">
+      <rect x="0" y="0" width="260" height="240" rx="14" fill="#fff" stroke="#e3e6ec"/>
+      <g transform="translate(40,14)">
+        <polygon id="gC" fill="#ffe3e3"/><polygon id="gB" fill="#fff1db"/><polygon id="gA" fill="#e6f6e9"/>
+        <line x1="0" y1="190" x2="200" y2="190" stroke="#9aa1ad"/><line x1="0" y1="0" x2="0" y2="190" stroke="#9aa1ad"/>
+        <text x="150" y="40" font-size="13" font-weight="700" fill="#c92a2a">C 빠름</text>
+        <text x="150" y="120" font-size="13" font-weight="700" fill="#d9480f">B 보통</text>
+        <text x="150" y="178" font-size="13" font-weight="700" fill="#2b8a3e">A 느림</text>
+        <g id="gTicks" font-size="9" fill="#5b6475"></g>
+        <circle id="gPt" r="8" fill="#1d2433" stroke="#fff" stroke-width="2"/>
+        <text x="100" y="218" font-size="10" fill="#5b6475" text-anchor="middle">나이 (세)</text>
+        <text x="-30" y="95" font-size="10" fill="#5b6475" transform="rotate(-90 -30 95)" text-anchor="middle">가장 심한 치아 RBL %</text>
+      </g>
+    </svg>
+    <div class="demo-side">
+      <div class="demo-label">Grade는 "<b>나이에 비해</b> 뼈가 얼마나 빨리 빠졌나"예요</div>
+      <label class="sub" for="gAge">나이: <b id="gAgev">45</b>세</label>
+      <input id="gAge" type="range" min="20" max="80" step="1" value="45">
+      <label class="sub" for="gR">가장 심한 치아 RBL: <b id="gRv">20</b>%</label>
+      <input id="gR" type="range" min="0" max="60" step="1" value="20">
+      <div class="big"><span id="gV">B</span> <span id="gBd" class="badge">보통 속도</span></div>
+      <p id="gS" class="sentence"></p>
+      <p class="hint">같은 20%라도 70세면 천천히 진행된 것(A), 25세면 빠르게 진행된 것(B~C)이에요.
+      흡연(하루 10개비 이상)이나 당뇨(HbA1c 7% 이상)가 있으면 한 단계 위로 올라갈 수 있는데, 이 화면에는 반영되지 않아요.</p>
+    </div>
   </div>
 
   <details class="more">
@@ -223,7 +337,7 @@
 <script>
   // ▼ 여기만 바꾸세요 ─────────────────────────────
   const ANALYSIS_URL = "https://applepano.ngrok.app/";   // ngrok dev 도메인
-  const CONTACT      = "문의: 사과나무의생명연구소 (djawpgus@appleden.com)";          // 담당자·연락처
+  const CONTACT      = "문의: 사과나무의생명과학연구소";          // 담당자·연락처
   // ────────────────────────────────────────────────
   const a = document.getElementById("cta");
   document.getElementById("contact").textContent = CONTACT;
@@ -256,6 +370,90 @@
       el("sentence").innerHTML=v===0?desc:`뿌리 길이의 <b>${v}%</b>를 받치던 뼈가 없어졌어요. 뿌리가 13mm라면 약 <b>${mm}mm</b>입니다. ${desc}`;
     }
     el("rbl").addEventListener("input",upd); upd();
+  })();
+
+  // 함께 나오는 숫자: 탭
+  document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));
+    ["cal","epd","grade"].forEach(t=>document.getElementById("p-"+t).hidden=(t!==b.dataset.t));
+  }));
+  const $=id=>document.getElementById(id);
+  const CEJ=110, S=14, APEX=294;
+  const leftX=y=>84+(y-CEJ)/(APEX-CEJ)*30, rightX=y=>156-(y-CEJ)/(APEX-CEJ)*30;
+  // CAL
+  (function(){
+    function upd(){
+      const d=+$("calD").value, cal=Math.max(0,d-2), y=CEJ+d*S, yn=CEJ+2*S;
+      $("calDv").textContent=d;
+      $("cBone").setAttribute("d",`M10 ${y} H230 V318 H10 Z`);
+      $("cCrest").setAttribute("y1",y); $("cCrest").setAttribute("y2",y);
+      $("cBr").setAttribute("y1",Math.min(yn,y)); $("cBr").setAttribute("y2",y); $("cBr").style.display=cal>0?"":"none";
+      $("cBrLbl").setAttribute("y",(yn+y)/2+4); $("cBrLbl").textContent=cal>0?`CAL ${cal}mm`:"";
+      $("calV").textContent=cal;
+      let st,col,desc;
+      if(cal<1){st="정상 범위";col="#9aa1ad";desc="뼈가 정상 높이 근처에 있어요.";}
+      else if(cal<3){st="Stage I · 초기";col="var(--ok)";desc="뼈가 조금 내려가기 시작했어요.";}
+      else if(cal<5){st="Stage II · 중등도";col="var(--mid)";desc="뼈가 눈에 띄게 내려갔어요.";}
+      else{st="Stage III/IV · 중증";col="var(--bad)";desc="뼈가 많이 내려가 치아를 잡는 힘이 크게 줄었어요.";}
+      $("calB").textContent=st; $("calB").style.background=col;
+      $("calS").innerHTML=`CEJ에서 뼈까지 <b>${d}mm</b> − 정상 <b>2mm</b> = CAL <b>${cal}mm</b>. ${desc}`;
+    }
+    $("calD").addEventListener("input",upd); upd();
+  })();
+  // ePD
+  (function(){
+    function upd(){
+      const cal=+$("eCal").value, gm=+$("eGm").value;
+      const yBase=CEJ+cal*S, yBone=CEJ+(cal+2)*S, yGum=CEJ-gm*S;
+      $("eCalv").textContent=cal;
+      $("eGmv").textContent=gm>1.5?`CEJ보다 ${gm}mm 위 (잇몸이 부음)`:gm>0?`CEJ보다 ${gm}mm 위 (보통)`:gm<0?`CEJ보다 ${-gm}mm 아래 (퇴축)`:"CEJ와 같은 높이";
+      $("eBone").setAttribute("d",`M10 ${yBone} H${leftX(yBone)} L${rightX(yBone)} ${yBone} H230 V318 H10 Z`.replace(`L${rightX(yBone)} ${yBone}`,`M${rightX(yBone)} ${yBone}`));
+      $("eBone").setAttribute("d",`M10 ${yBone} H${leftX(yBone)} V318 H10 Z M${rightX(yBone)} ${yBone} H230 V318 H${rightX(yBone)} Z`);
+      const gl=leftX(Math.max(yGum,CEJ))-1, gr=rightX(Math.max(yGum,CEJ))+1;
+      $("eGum").setAttribute("d",`M14 ${yGum+10} Q50 ${yGum-6} ${gl} ${yGum} L${leftX(yBone)} ${yBone} H14 Z M226 ${yGum+10} Q190 ${yGum-6} ${gr} ${yGum} L${rightX(yBone)} ${yBone} H226 Z`);
+      const pw=7;
+      $("ePocket").setAttribute("d", yBase>yGum ? `M${leftX(yGum)-pw} ${yGum} L${leftX(yGum)} ${yGum} L${leftX(yBase)} ${yBase} L${leftX(yBase)-2} ${yBase} Z` : "");
+      // 탐침
+      const px=leftX(yGum)-pw/2-2, pd=Math.max(0,cal+gm);
+      let g=`<line x1="${px-14}" y1="${yGum-34}" x2="${px}" y2="${yGum-6}" stroke="#495057" stroke-width="4" stroke-linecap="round"/>`;
+      g+=`<line x1="${px}" y1="${yGum-6}" x2="${leftX(yBase)-3}" y2="${yBase}" stroke="#495057" stroke-width="3" stroke-linecap="round"/>`;
+      for(let k=1;k<pd;k++){const yy=yGum+k*S; g+=`<line x1="${leftX(yy)-pw-6}" y1="${yy}" x2="${leftX(yy)-pw+2}" y2="${yy}" stroke="#212529" stroke-width="1.5"/>`;}
+      $("eProbe").innerHTML=g;
+      $("eGumLbl").setAttribute("y",yGum-6); $("eBoneLbl").setAttribute("y",yBone+14);
+      $("ePdLbl").setAttribute("y",(yGum+yBase)/2+4); $("ePdLbl").textContent=`PD ${pd}mm`;
+      const ai=cal+1; $("eAi").textContent=ai; $("eReal").textContent=pd;
+      let st,col;
+      if(pd<=3){st="정상 범위";col="var(--ok)";}else if(pd<5){st="경계";col="var(--mid)";}else{st="깊은 주머니";col="var(--bad)";}
+      $("eB").textContent=st; $("eB").style.background=col;
+      const diff=pd-ai;
+      $("eS").innerHTML=`PD = CAL <b>${cal}</b> + 잇몸 높이 <b>${gm}</b> = <b>${pd}mm</b>. `
+        +(diff===0?"AI 추정과 실제가 같아요.":diff<0?`잇몸이 내려가 있어서 실제 PD가 AI 추정보다 <b>${-diff}mm 얕아요</b> (뼈는 빠졌는데 주머니는 얕을 수 있음).`
+        :`잇몸이 부어 있어서 실제 PD가 AI 추정보다 <b>${diff}mm 깊어요</b>.`);
+    }
+    $("eCal").addEventListener("input",upd); $("eGm").addEventListener("input",upd); upd();
+  })();
+  // Grade
+  (function(){
+    const W=200,H=190, ax=a=>(a-20)/60*W, ry=r=>H-r/60*H;
+    const pts=f=>{const p=[];for(let a=20;a<=80;a+=1)p.push(`${ax(a)},${ry(Math.min(60,f(a)))}`);return p.join(" ");};
+    $("gA").setAttribute("points",`${ax(20)},${H} ${pts(a=>0.25*a)} ${ax(80)},${H}`);
+    $("gB").setAttribute("points",`${pts(a=>0.25*a)} ${ax(80)},${ry(Math.min(60,80))} ${ax(20)},${ry(20)}`);
+    $("gB").setAttribute("points",`${pts(a=>0.25*a)} ${pts(a=>a).split(" ").reverse().join(" ")}`);
+    $("gC").setAttribute("points",`${ax(20)},0 ${ax(80)},0 ${pts(a=>a).split(" ").reverse().join(" ")}`);
+    let t="";[20,40,60,80].forEach(a=>t+=`<text x="${ax(a)}" y="${H+12}" text-anchor="middle">${a}</text>`);
+    [0,20,40,60].forEach(r=>t+=`<text x="-6" y="${ry(r)+3}" text-anchor="end">${r}</text>`);
+    $("gTicks").innerHTML=t;
+    function upd(){
+      const age=+$("gAge").value, r=+$("gR").value, q=r/age;
+      $("gAgev").textContent=age; $("gRv").textContent=r;
+      $("gPt").setAttribute("cx",ax(age)); $("gPt").setAttribute("cy",ry(r));
+      let g,txt,col;
+      if(q<0.25){g="A";txt="느린 진행";col="var(--ok)";}else if(q<=1){g="B";txt="보통 속도";col="var(--mid)";}else{g="C";txt="빠른 진행";col="var(--bad)";}
+      $("gV").textContent="Grade "+g; $("gBd").textContent=txt; $("gBd").style.background=col;
+      $("gS").innerHTML=`${age}세에 ${r}% → ${r} ÷ ${age} = <b>${q.toFixed(2)}</b> (0.25 미만 A, 0.25–1.0 B, 1.0 초과 C). `
+        +`평생에 걸쳐 1년에 뿌리의 약 <b>${q.toFixed(2)}%</b>씩 빠진 셈이에요.`;
+    }
+    $("gAge").addEventListener("input",upd); $("gR").addEventListener("input",upd); upd();
   })();
 </script>
 </body>
