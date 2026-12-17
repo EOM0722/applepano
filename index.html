@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>파노라마 골소실 분석 · 사과나무 연구용</title>
+<title>파노라마 골소실 분석 · 사과나무의료재단 연구용</title>
 <style>
   :root{
     --ink:#1d2433; --muted:#5b6475; --line:#e3e6ec; --bg:#f6f7f9; --card:#fff;
@@ -61,6 +61,25 @@
   .faq p{margin:8px 0 0;color:var(--muted);font-size:14px}
   footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
   code{background:#eef1f5;padding:1px 6px;border-radius:5px;font-size:.92em}
+
+  .lead{font-size:16px;margin:0 0 16px;max-width:720px}
+  .demo{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center;background:var(--card);
+        border:1px solid var(--line);border-radius:14px;padding:18px}
+  @media (max-width:640px){.demo{grid-template-columns:1fr;justify-items:center}}
+  .demo-side{width:100%}
+  .demo-label{font-weight:600;display:block;margin-bottom:8px}
+  #rbl{width:100%;accent-color:var(--brand);height:28px}
+  .big{font-size:44px;font-weight:800;line-height:1.1;margin:8px 0 4px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .big small{font-size:22px;font-weight:700}
+  .badge{font-size:15px;font-weight:700;color:#fff;padding:5px 12px;border-radius:999px;background:var(--ok)}
+  .sentence{font-size:15px;margin:6px 0 12px;min-height:44px}
+  .scale{display:flex;border-radius:10px;overflow:hidden;color:#fff;font-size:13px;font-weight:700;text-align:center}
+  .scale div{padding:6px 4px;line-height:1.3}
+  .scale small{font-weight:400;opacity:.9}
+  .hint{color:var(--muted);font-size:13px;margin:10px 0 0}
+  .card .dot{margin-left:2px}
+  details.more{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:18px}
+  details.more summary{cursor:pointer;font-weight:600}
 </style>
 </head>
 <body>
@@ -98,48 +117,86 @@
     <div class="card"><div class="step-n">3</div><h3>결과 확인</h3><p>그림·치아별 표·Stage/Grade를 보고 CSV로 내려받습니다.</p></div>
   </div>
 
-  <h2>어떻게 계산하나요</h2>
-  <div class="how">
-    <svg viewBox="0 0 200 300" width="200" role="img" aria-label="치아 모식도: CEJ, 골정, 치근단">
-      <rect x="0" y="0" width="200" height="300" rx="12" fill="#fff" stroke="#e3e6ec"/>
-      <rect x="10" y="0" width="180" height="118" fill="#eaf8fb"/>
-      <line x1="10" y1="118" x2="190" y2="118" stroke="var(--ridge)" stroke-width="3"/>
-      <path d="M70 30 Q100 18 130 30 L136 88 Q100 96 64 88 Z" fill="#f4f4f4" stroke="#999" stroke-width="2"/>
-      <path d="M64 88 Q100 96 136 88 L124 250 Q112 280 100 282 Q88 280 76 250 Z" fill="#e9e9e9" stroke="#999" stroke-width="2"/>
-      <line x1="76" y1="90" x2="78" y2="118" stroke="var(--crest)" stroke-width="3"/>
-      <circle cx="76" cy="90" r="6" fill="var(--cej)"/>
-      <circle cx="78" cy="118" r="6" fill="var(--crest)"/>
-      <circle cx="100" cy="280" r="6" fill="var(--apex)"/>
-      <text x="150" y="60" font-size="11" fill="#5b6475">치관</text>
-      <text x="150" y="190" font-size="11" fill="#5b6475">치근</text>
-      <text x="14" y="16" font-size="10" fill="#0b7285">뼈 없는 영역</text>
-      <text x="14" y="140" font-size="10" fill="#5b6475">치조골</text>
+  <h2>RBL, 한눈에 이해하기</h2>
+  <p class="lead">치아는 <b>땅에 박힌 말뚝</b>, 잇몸뼈는 <b>말뚝을 잡아 주는 흙</b>이라고 생각해 보세요.
+  치주염은 말뚝 주변 흙이 조금씩 깎여 나가는 병이고, <b>RBL은 뿌리 중 뼈가 빠져나간 비율</b>입니다.
+  숫자가 클수록 치아를 잡아 주는 힘이 약해졌다는 뜻이에요.</p>
+
+  <div class="demo">
+    <svg id="demoSvg" viewBox="0 0 240 330" width="240" role="img" aria-label="치아와 잇몸뼈 모식도">
+      <defs>
+        <clipPath id="rootClip"><path d="M78 112 Q120 122 162 112 L148 285 Q134 315 120 317 Q106 315 92 285 Z"/></clipPath>
+      </defs>
+      <rect x="0" y="0" width="240" height="330" rx="14" fill="#fff" stroke="#e3e6ec"/>
+      <!-- 치아 -->
+      <path d="M86 30 Q120 14 154 30 L162 112 Q120 122 78 112 Z" fill="#fafafa" stroke="#9aa1ad" stroke-width="2"/>
+      <path d="M78 112 Q120 122 162 112 L148 285 Q134 315 120 317 Q106 315 92 285 Z" fill="#eceef1" stroke="#9aa1ad" stroke-width="2"/>
+      <!-- 빠진 부분 (빨강) -->
+      <rect id="lostBand" x="60" y="128" width="120" height="0" fill="#e03131" opacity=".35" clip-path="url(#rootClip)"/>
+      <!-- 잇몸뼈 -->
+      <path id="bone" d="M10 128 H230 V320 H10 Z" fill="#f1e3c8" opacity=".85"/>
+      <path d="M78 112 Q120 122 162 112 L148 285 Q134 315 120 317 Q106 315 92 285 Z" fill="none" stroke="#9aa1ad" stroke-width="2"/>
+      <!-- 기준선 -->
+      <line x1="40" y1="115" x2="200" y2="115" stroke="var(--cej)" stroke-width="3" stroke-dasharray="6 4"/>
+      <line id="crestLine" x1="10" y1="128" x2="230" y2="128" stroke="var(--crest)" stroke-width="3"/>
+      <circle cx="120" cy="316" r="7" fill="var(--apex)"/>
+      <!-- 라벨 -->
+      <text x="200" y="108" font-size="11" fill="#a07a00" text-anchor="end">CEJ (치아 목)</text>
+      <text id="crestLabel" x="226" y="124" font-size="11" fill="#c92a2a" text-anchor="end">잇몸뼈 꼭대기</text>
+      <text x="132" y="312" font-size="11" fill="#1c7ed6">뿌리 끝</text>
+      <text x="120" y="70" font-size="12" fill="#5b6475" text-anchor="middle">치아 머리</text>
+      <text x="22" y="312" font-size="11" fill="#8a6d3b">잇몸뼈</text>
     </svg>
-    <div class="legend">
-      <div><span class="dot" style="background:var(--cej)"></span><b>CEJ</b> — 치관이 끝나는 곳 (치관 분할)</div>
-      <div><span class="dot" style="background:var(--crest)"></span><b>골정</b> — 치근이 뼈에 덮이기 시작하는 곳</div>
-      <div><span class="dot" style="background:var(--apex)"></span><b>치근단</b> — 치아 끝 (치아 분할)</div>
-      <div><span class="sw" style="background:var(--ridge)"></span>하늘색 선 — 상·하악 골정 사이 영역 경계</div>
-      <div class="formula">RBL% = (CEJ→골정 − 2mm) ÷ (CEJ→치근단) × 100</div>
-      <div style="color:var(--muted);font-size:13px">건강한 치아도 골정이 CEJ보다 1–2mm 아래에 있어 그 거리를 뺍니다 (mm는 치아 길이로 추정).
-      치아마다 양쪽 인접면에서 재고 큰 값을 씁니다. 환자 Stage는 가장 높은 치아 기준이며, 모든 치아가 0%면 "방사선상 골소실 없음"으로 표시됩니다.</div>
+    <div class="demo-side">
+      <label for="rbl" class="demo-label">잇몸뼈가 내려간 정도를 움직여 보세요</label>
+      <input id="rbl" type="range" min="0" max="60" step="1" value="10">
+      <div class="big"><span id="pct">10</span><small>%</small> <span id="badge" class="badge">Stage I · 초기</span></div>
+      <p id="sentence" class="sentence"></p>
+      <div class="scale">
+        <div style="background:var(--ok);flex:15">초기<br><small>15% 미만</small></div>
+        <div style="background:var(--mid);flex:18">중등도<br><small>15–33%</small></div>
+        <div style="background:var(--bad);flex:27">중증<br><small>33% 초과</small></div>
+      </div>
+      <p class="hint">빨간 부분이 뼈가 빠져 드러난 뿌리예요. 건강한 사람도 잇몸뼈는 CEJ보다 2mm쯤 아래에 있어서, 그만큼은 빼고 계산합니다.</p>
     </div>
   </div>
 
-  <h2>결과 읽는 법</h2>
-  <table>
-    <thead><tr><th>치아 외곽선 색</th><th>RBL%</th><th>Stage (환자 최대값 기준)</th></tr></thead>
+  <h2>결과 화면 읽는 법</h2>
+  <div class="grid three">
+    <div class="card"><h3>① 치아 위 숫자</h3><p><b>"42 11%"</b> = 42번 치아(아래 앞니)는 뿌리의 11%만큼 뼈가 빠졌다는 뜻이에요. 치아 번호는 위치로 추정한 값입니다.</p></div>
+    <div class="card"><h3>② 치아 테두리 색</h3><p><span class="pill" style="background:var(--ok)">초록</span> 15% 미만
+      <span class="pill" style="background:var(--mid)">주황</span> 15–33%
+      <span class="pill" style="background:var(--bad)">빨강</span> 33% 초과
+      <span class="pill" style="background:#9aa1ad">회색</span> 측정 못 함</p></div>
+    <div class="card"><h3>③ 치아 위 점</h3><p><span class="dot" style="background:var(--cej)"></span>노랑 = CEJ(치아 목)
+      <span class="dot" style="background:var(--crest)"></span>빨강 = 잇몸뼈 꼭대기
+      <span class="dot" style="background:var(--apex)"></span>파랑 = 뿌리 끝<br>노랑과 빨강 점이 멀수록 뼈가 많이 빠진 거예요.</p></div>
+  </div>
+
+  <table style="margin-top:14px">
+    <thead><tr><th>환자 Stage</th><th>가장 심한 치아의 RBL</th><th>쉽게 말하면</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill" style="background:var(--ok)">초록</span></td><td>15% 미만</td><td>Stage I</td></tr>
-      <tr><td><span class="pill" style="background:var(--mid)">주황</span></td><td>15–33%</td><td>Stage II</td></tr>
-      <tr><td><span class="pill" style="background:var(--bad)">빨강</span></td><td>33% 초과</td><td>Stage III/IV</td></tr>
-      <tr><td><span class="pill" style="background:#9aa1ad">회색</span></td><td>측정 불가</td><td>매복치·잔근·치관 미검출 등</td></tr>
+      <tr><td><span class="pill" style="background:var(--ok)">Stage I</span></td><td>15% 미만</td><td>뿌리 윗부분만 살짝 — 초기</td></tr>
+      <tr><td><span class="pill" style="background:var(--mid)">Stage II</span></td><td>15–33%</td><td>뿌리의 1/3까지 — 중등도</td></tr>
+      <tr><td><span class="pill" style="background:var(--bad)">Stage III/IV</span></td><td>33% 초과</td><td>뿌리 중간 이상까지 — 중증</td></tr>
     </tbody>
   </table>
-  <p style="color:var(--muted);font-size:13px;margin-top:8px">
-    나이를 넣으면 Grade(RBL%÷나이: &lt;0.25 A, 0.25–1.0 B, &gt;1.0 C)도 계산합니다. 흡연·HbA1c는 반영하지 않습니다.
-    치아 번호는 위치로 추정한 값입니다.
-  </p>
+  <p class="hint" style="margin-top:8px">환자 Stage는 <b>가장 많이 빠진 치아 하나</b>로 정해져요. 빨간 치아가 1개뿐이면 그 치아의 점이 제자리에 찍혔는지 그림에서 꼭 확인하세요.</p>
+
+  <h2>함께 나오는 숫자</h2>
+  <div class="grid three">
+    <div class="card"><h3>CAL 추정 (mm)</h3><p>잇몸뼈가 정상보다 <b>몇 mm</b> 내려갔는지. 1–2mm 초기, 3–4mm 중등도, 5mm 이상 중증.</p></div>
+    <div class="card"><h3>PD 추정 (ePD, mm)</h3><p>탐침으로 재는 <b>잇몸 주머니 깊이</b>를 추정한 값. 잇몸이 내려간(퇴축) 사람은 실제보다 깊게, 부은 사람은 얕게 나올 수 있어요.</p></div>
+    <div class="card"><h3>Grade (A·B·C)</h3><p>나이에 비해 뼈가 <b>얼마나 빨리</b> 빠졌는지. 나이를 넣었을 때만 나와요 (흡연·당뇨 미반영).</p></div>
+  </div>
+
+  <details class="more">
+    <summary>자세한 계산식 (연구자용)</summary>
+    <div class="formula">RBL% = (CEJ→골정 − 2mm) ÷ (CEJ→치근단) × 100<br>CAL 추정(mm) = CEJ→골정 − 2mm<br>PD 추정(ePD, mm) = CAL 추정 + 1mm<br>Grade = 최대 RBL% ÷ 나이 (&lt;0.25 A, 0.25–1.0 B, &gt;1.0 C)</div>
+    <p class="hint">2mm는 biologic width(접합상피+결합조직 부착) 평균값, mm는 치아 길이로 추정합니다. 치아마다 양쪽 인접면(근심·원심)에서 재고 큰 값을 씁니다.
+    ePD는 잇몸 변연이 CEJ보다 1mm 위에 있다고 가정한 값입니다. CAL 기준 Stage(인접면 CAL 1–2mm I, 3–4mm II, ≥5mm III/IV)도 함께 표시됩니다.
+    파노라마는 인접면만 보이며 협·설측 포켓은 알 수 없습니다.</p>
+  </details>
 
   <h2>자주 묻는 질문</h2>
   <div class="faq">
@@ -165,7 +222,7 @@
 
 <script>
   // ▼ 여기만 바꾸세요 ─────────────────────────────
-  const ANALYSIS_URL = "https://applepano.ngrok.app";   // ngrok dev 도메인
+  const ANALYSIS_URL = "https://YOUR-DOMAIN.ngrok-free.app";   // ngrok dev 도메인
   const CONTACT      = "문의: 사과나무의생명과학연구소";          // 담당자·연락처
   // ────────────────────────────────────────────────
   const a = document.getElementById("cta");
@@ -176,6 +233,30 @@
   } else {
     a.href = ANALYSIS_URL;
   }
+
+  // RBL 데모
+  (function(){
+    const CEJ=115, NORMAL=13, ROOT=200;          // px: CEJ 선, 정상 2mm, 뿌리 길이
+    const el=id=>document.getElementById(id);
+    function upd(){
+      const v=+el("rbl").value;
+      const crest=CEJ+NORMAL+ROOT*v/100;
+      el("crestLine").setAttribute("y1",crest); el("crestLine").setAttribute("y2",crest);
+      el("crestLabel").setAttribute("y",crest-4);
+      el("bone").setAttribute("d",`M10 ${crest} H230 V320 H10 Z`);
+      el("lostBand").setAttribute("y",CEJ+NORMAL); el("lostBand").setAttribute("height",Math.max(0,crest-CEJ-NORMAL));
+      el("pct").textContent=v;
+      let st,col,desc;
+      if(v===0){st="골소실 없음";col="#2f9e44";desc="뼈가 정상 높이에 있어요.";}
+      else if(v<15){st="Stage I · 초기";col="var(--ok)";desc="뿌리 윗부분만 살짝 드러났어요.";}
+      else if(v<=33){st="Stage II · 중등도";col="var(--mid)";desc="뿌리의 1/3 가까이까지 뼈가 내려갔어요.";}
+      else{st="Stage III/IV · 중증";col="var(--bad)";desc="뿌리 중간 이상까지 뼈가 빠져 치아가 흔들릴 수 있어요.";}
+      el("badge").textContent=st; el("badge").style.background=col;
+      const mm=(13*v/100).toFixed(1);
+      el("sentence").innerHTML=v===0?desc:`뿌리 길이의 <b>${v}%</b>를 받치던 뼈가 없어졌어요. 뿌리가 13mm라면 약 <b>${mm}mm</b>입니다. ${desc}`;
+    }
+    el("rbl").addEventListener("input",upd); upd();
+  })();
 </script>
 </body>
 </html>
